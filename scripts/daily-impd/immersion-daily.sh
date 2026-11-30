@@ -34,6 +34,23 @@ load_configuration() {
 }
 
 select_todays_playlist() {
+  case "${IMPD_PLAYLIST:-}" in
+    japanese)
+      PLAYLIST_ID="$JAPANESE_PLAYLIST_ID"
+      return
+      ;;
+    chinese)
+      PLAYLIST_ID="$CHINESE_PLAYLIST_ID"
+      return
+      ;;
+    "")
+      ;;
+    *)
+      echo "Invalid IMPD_PLAYLIST '$IMPD_PLAYLIST'; expected 'japanese' or 'chinese'." >&2
+      return 1
+      ;;
+  esac
+
   local day_of_year
   day_of_year="$(date +%j)"
 

@@ -92,4 +92,12 @@ bash "scripts/daily-impd/immersion-daily.sh"
 Each run selects the day's playlist, downloads its first unprocessed video
 using yt-dlp's regular configuration, records the video in local history after
 the download succeeds, then runs `impd add --recent` followed by
-`impd archive`.
+`impd archive`. To choose a playlist explicitly (for example, when backfilling
+a missed day), set `IMPD_PLAYLIST` to `japanese` or `chinese`:
+
+```bash
+IMPD_PLAYLIST=chinese bash "scripts/daily-impd/immersion-daily.sh"
+```
+
+The explicit choice uses the same per-playlist download history as the
+date-based selection.
