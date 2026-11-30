@@ -1,0 +1,65 @@
+{{#*inline "targeted-sentence"}}
+    {{~#if definition.cloze~}}
+        {{{definition.cloze.prefix}}}<b>{{{definition.cloze.body}}}</b>{{{definition.cloze.suffix}}}
+    {{~/if~}}
+{{/inline}}
+
+{{#*inline "frequency-min"}}
+    {{~#scope~}}
+        {{~set "min" 9999999~}}
+        {{~#each definition.frequencyNumbers~}}
+            {{~#if (op "<" frequency (get "min"))~}}
+                {{~set "min" frequency~}}
+            {{~/if~}}
+        {{~/each~}}
+        {{~get "min"~}}
+    {{~/scope~}}
+{{/inline}}
+
+
+##############
+#Chinese only#
+##############
+
+{{#*inline "glossary-plain-no-cl"}}
+    {{~#scope~}}
+        {{~#if (op "||" (op "===" definition.type "termGrouped") (op "===" definition.type "termMerged"))~}}
+            {{~#each definition.definitions~}}
+                {{~#unless (op "&&" ../selectedDictionary (op "!=" ../selectedDictionary dictionary))~}}
+                    {{#each glossary}}{{#regexReplace "<br\s*/?>\s*CL:[^<]*|CL:[^<]*<br\s*/?>\s*" ""}}{{#regexReplace "^.*?<br\s*/?>" ""}}{{{formatGlossaryPlain ../dictionary .}}}{{/regexReplace}}{{/regexReplace}}{{#unless @last}}<br>{{/unless}}{{/each}}{{#unless @last}}<br>{{/unless}}
+                {{~/unless~}}
+            {{~/each~}}
+        {{~else~}}
+            {{~#unless (op "&&" selectedDictionary (op "!=" selectedDictionary definition.dictionary))~}}
+                {{#each definition.glossary}}{{#regexReplace "<br\s*/?>\s*CL:[^<]*|CL:[^<]*<br\s*/?>\s*" ""}}{{{formatGlossaryPlain ../definition.dictionary .}}}{{/regexReplace}}{{/each}}
+            {{~/unless~}}
+        {{~/if~}}
+    {{~/scope~}}
+{{/inline}}
+
+
+################
+##Japanese Only#
+################
+
+{{#*inline "targeted-sentence-furigana"}}
+    {{~#if definition.cloze~}}
+        {{~#if (hasMedia "textFuriganaPlain" definition.cloze.prefix)~}}
+            {{{getMedia "textFuriganaPlain" definition.cloze.prefix escape=false}}}
+        {{~else~}}
+            {{{definition.cloze.prefix}}}
+        {{~/if~}}
+        <b>
+        {{~#if (hasMedia "textFuriganaPlain" definition.cloze.body)~}}
+            {{{getMedia "textFuriganaPlain" definition.cloze.body escape=false}}}
+        {{~else~}}
+            {{{definition.cloze.body}}}
+        {{~/if~}}
+        </b>
+        {{~#if (hasMedia "textFuriganaPlain" definition.cloze.suffix)~}}
+            {{{getMedia "textFuriganaPlain" definition.cloze.suffix escape=false}}}
+        {{~else~}}
+            {{{definition.cloze.suffix}}}
+        {{~/if~}}
+    {{~/if~}}
+{{/inline}}
