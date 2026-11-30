@@ -92,10 +92,19 @@
   }
   var p = document.getElementById('py');
   var targets = document.querySelectorAll('#s b');
-  var pinyin = p.textContent.trim().replace(/\s+/g, '');
+  var rawPinyin = p.textContent.trim();
   var wordLength = [...targets].reduce((length, target) =>
     length + [...target.textContent.trim()].length, 0);
-  var syllables = splitUnspacedPinyin(pinyin, wordLength);
+
+  var spaced = rawPinyin.split(/\s+/).filter(Boolean);
+  var syllables;
+  if (spaced.length === wordLength) {
+    // Field already separates syllables with spaces: trust it
+    syllables = spaced.map(s => ({text: s, tone: tone(s)}));
+  } else {
+    // Unspaced (or mismatched): fall back to auto-splitting
+    syllables = splitUnspacedPinyin(rawPinyin.replace(/\s+/g, ''), wordLength);
+  }
   p.innerHTML = syllables.map(s =>
     '<span class="t'+s.tone+'">'+s.text+'</span>'
   ).join(' ');
