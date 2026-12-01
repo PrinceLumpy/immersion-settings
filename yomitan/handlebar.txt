@@ -16,11 +16,6 @@
     {{~/scope~}}
 {{/inline}}
 
-
-##############
-#Chinese only#
-##############
-
 {{#*inline "glossary-plain-no-cl"}}
     {{~#scope~}}
         {{~#if (op "||" (op "===" definition.type "termGrouped") (op "===" definition.type "termMerged"))~}}
@@ -36,11 +31,6 @@
         {{~/if~}}
     {{~/scope~}}
 {{/inline}}
-
-
-################
-##Japanese Only#
-################
 
 {{#*inline "targeted-sentence-furigana"}}
     {{~#if definition.cloze~}}
